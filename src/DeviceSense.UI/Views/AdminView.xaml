@@ -1,0 +1,148 @@
+<UserControl x:Class="DeviceSense.UI.Views.AdminView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:DeviceSense.UI.Controls"
+             Background="{StaticResource BackgroundBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Style="{StaticResource DarkScrollViewer}">
+        <StackPanel Margin="20,16">
+            <TextBlock Text="Admin — LAN Monitoring" FontSize="20" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,4"/>
+            <TextBlock Text="Prototype: view health of other PCs on the network from this app" FontSize="12" Foreground="#8B9CC8" Margin="0,0,0,16"/>
+
+            <!-- Agent mode toggle -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="This PC as an Agent" FontSize="14" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,4"/>
+                    <TextBlock Text="Agent Mode now starts automatically with Windows — this PC reports its health to any Admin on the LAN without anyone opening the app or clicking anything. You can still turn it off below if needed." FontSize="11" Foreground="#8B9CC8" Margin="0,0,0,10" TextWrapping="Wrap"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="This PC's LAN IP: " FontSize="12" Foreground="#8B9CC8"/>
+                        <TextBlock Text="{Binding LocalIpText}" FontSize="12" Foreground="White" FontWeight="SemiBold"/>
+                    </StackPanel>
+                    <Button Content="{Binding ToggleAgentButtonLabel}"
+                            Command="{Binding ToggleAgentModeCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left"/>
+                    <TextBlock Text="{Binding AgentStatusText}" FontSize="11" Foreground="#4CAF50" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                    <Border Background="#3D1F1F" BorderBrush="#F44336" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,8,0,0">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ShowLocalOnlyWarning}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock FontSize="11" Foreground="#FFCDD2" TextWrapping="Wrap"
+                                   Text="⚠ This PC is LOCAL-ONLY right now — other PCs on WiFi/hotspot cannot reach it. A UAC prompt should have appeared to fix this permanently; if you dismissed it, restart the app and accept the prompt once."/>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Add device -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Add a PC to Monitor" FontSize="14" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,10"/>
+                    <TextBlock Text="Enter the IP address of another PC that has Agent Mode enabled (above)." FontSize="11" Foreground="#8B9CC8" Margin="0,0,0,10"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" Margin="0,0,8,0" Background="#1A1D27" Foreground="White" Height="34"
+                                 BorderBrush="#2C3050" BorderThickness="1" Padding="8,0" VerticalContentAlignment="Center"
+                                 Text="{Binding NewDeviceName, UpdateSourceTrigger=PropertyChanged}" Tag="Device name (optional)"/>
+                        <TextBox Grid.Column="1" Margin="0,0,8,0" Background="#1A1D27" Foreground="White" Height="34"
+                                 BorderBrush="#2C3050" BorderThickness="1" Padding="8,0" VerticalContentAlignment="Center"
+                                 Text="{Binding NewDeviceIp, UpdateSourceTrigger=PropertyChanged}" Tag="IP address e.g. 192.168.1.20"/>
+                        <TextBox Grid.Column="2" Margin="0,0,8,0" Background="#1A1D27" Foreground="White" Height="34"
+                                 BorderBrush="#2C3050" BorderThickness="1" Padding="8,0" VerticalContentAlignment="Center"
+                                 Text="{Binding NewDevicePort, UpdateSourceTrigger=PropertyChanged}"/>
+                        <Button Grid.Column="3" Content="Add Device" Command="{Binding AddDeviceCommand}" Style="{StaticResource PrimaryButtonStyle}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Device list -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock Text="Monitored Devices" FontSize="14" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+                <Button Content="Refresh Now" Command="{Binding RefreshAllCommand}" Margin="12,0,0,0"
+                        Background="Transparent" Foreground="#4A90E2" BorderThickness="0" Cursor="Hand"/>
+            </StackPanel>
+
+            <ItemsControl ItemsSource="{Binding Devices}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="9" Height="9" Margin="0,0,8,0" VerticalAlignment="Center">
+                                            <Ellipse.Style>
+                                                <Style TargetType="Ellipse">
+                                                    <Setter Property="Fill" Value="#F44336"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsOnline}" Value="True">
+                                                            <Setter Property="Fill" Value="#4CAF50"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Ellipse.Style>
+                                        </Ellipse>
+                                        <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" Foreground="White"/>
+                                        <TextBlock Text="{Binding IpAddress, StringFormat=' ({0})'}" FontSize="12" Foreground="#8B9CC8" Margin="6,0,0,0"/>
+                                    </StackPanel>
+                                    <TextBlock Margin="17,4,0,0" FontSize="12" Foreground="#8B9CC8" Text="{Binding LastError}"/>
+                                    <StackPanel Orientation="Horizontal" Margin="17,6,0,0">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsOnline}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
+                                        <TextBlock Text="{Binding LastSnapshot.Cpu.UsagePercent, StringFormat='CPU {0}%'}" FontSize="12" Foreground="#4CAF50" Margin="0,0,16,0"/>
+                                        <TextBlock Text="{Binding LastSnapshot.Ram.UsagePercent, StringFormat='RAM {0:F0}%'}" FontSize="12" Foreground="#4A90E2" Margin="0,0,16,0"/>
+                                        <TextBlock Text="{Binding LastSnapshot.Battery.HealthPercent, StringFormat='Battery Health {0}%'}" FontSize="12" Foreground="#FF9800" Margin="0,0,16,0"/>
+                                        <TextBlock Text="{Binding LastSnapshot.OverallHealthScore, StringFormat='Score {0:F0}/100'}" FontSize="12" Foreground="White"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="17,4,0,0">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsOnline}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
+                                        <TextBlock Text="{Binding LastSnapshot.Storage.FreeGB, StringFormat='Storage free: {0:F0} GB'}" FontSize="11" Foreground="#8B9CC8" Margin="0,0,16,0"/>
+                                        <TextBlock Text="{Binding LastSnapshot.Storage.TotalGB, StringFormat='of {0:F0} GB'}" FontSize="11" Foreground="#8B9CC8" Margin="0,0,16,0"/>
+                                        <TextBlock Text="{Binding LastSnapshot.Network.WifiSsid, StringFormat='Net: {0}'}" FontSize="11" Foreground="#8B9CC8" Margin="0,0,16,0"/>
+                                        <TextBlock Text="{Binding LastSnapshot.Security.FirewallEnabled, StringFormat='Firewall: {0}'}" FontSize="11" Foreground="#8B9CC8"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="Remove" VerticalAlignment="Top"
+                                        Command="{Binding DataContext.RemoveDeviceCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}"
+                                        Background="Transparent" Foreground="#F44336" BorderThickness="0" Cursor="Hand"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock Text="Tip: add a device's IP above, or run Agent Mode on that PC first."
+                       FontSize="12" Foreground="#8B9CC8" Margin="0,8,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>DeviceSense</AssemblyName>
+    <RootNamespace>DeviceSense.UI</RootNamespace>
+    <ApplicationIcon>Resources\Icons\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DeviceSense.Core\DeviceSense.Core.csproj" />
+    <ProjectReference Include="..\DeviceSense.AI\DeviceSense.AI.csproj" />
+    <ProjectReference Include="..\DeviceSense.Data\DeviceSense.Data.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Mixing UseWPF + UseWindowsForms makes the SDK auto-add global usings for
+         System.Windows.Forms / System.Drawing, which collide with WPF's System.Windows.*
+         types (Application, Button, UserControl, KeyEventArgs, Brush, etc). Removing these
+         globals fixes the CS0104 ambiguous-reference errors; TrayIconManager.cs still works
+         because it references System.Windows.Forms explicitly via its own using alias. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.0-rc3" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Icons\**\*" />
+  </ItemGroup>
+</Project>

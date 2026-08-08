@@ -1,0 +1,288 @@
+<UserControl x:Class="DeviceSense.UI.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:DeviceSense.UI.Controls"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Background="{StaticResource BackgroundBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Style="{StaticResource DarkScrollViewer}">
+        <StackPanel Margin="20,16">
+
+            <!-- Header -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock FontSize="20" FontWeight="SemiBold" Foreground="White">
+                        <Run Text="HELLO"/>
+                        <Run x:Name="UserGreeting" Text=""/>
+                        
+                    </TextBlock>
+                    <TextBlock Text="Here's your system health summary for today." FontSize="12" Foreground="#8B9CC8" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="1" Background="#1A1D27" BorderBrush="#2C3050" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:MaterialIcon Kind="history" Width="15" Height="15" Fill="#8B9CC8" Margin="0,0,6,0"/>
+                        <StackPanel>
+                            <TextBlock Text="System Uptime" FontSize="10" Foreground="#8B9CC8"/>
+                            <TextBlock x:Name="UptimeText" Text="2d 14h 32m" FontSize="12" FontWeight="SemiBold" Foreground="White"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Background="#1A1D27" BorderBrush="#2C3050" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:MaterialIcon Kind="refresh" Width="15" Height="15" Fill="#8B9CC8" Margin="0,0,6,0"/>
+                        <StackPanel>
+                            <TextBlock Text="Last Scan" FontSize="10" Foreground="#8B9CC8"/>
+                            <TextBlock Text="Just now" FontSize="12" FontWeight="SemiBold" Foreground="White"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <!-- Overall Health Score -->
+                <Border Grid.Column="3" Background="#1A1D27" BorderBrush="#2C3050" BorderThickness="1" CornerRadius="8" Padding="14,8">
+                    <StackPanel>
+                        <TextBlock Text="Overall Health Score" FontSize="10" Foreground="#8B9CC8" HorizontalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock x:Name="HealthScoreText" Text="85" FontSize="26" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="/100" FontSize="12" Foreground="#8B9CC8" VerticalAlignment="Bottom" Margin="0,0,0,3"/>
+                        </StackPanel>
+                        <TextBlock x:Name="HealthScoreLabel" Text="Good" FontSize="11" Foreground="#4CAF50" HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Top metric cards row -->
+            <UniformGrid Columns="4" Margin="0,0,0,12">
+                <!-- CPU -->
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,6,0" Cursor="Hand" MouseLeftButtonUp="CpuCard_Click">
+                    <Border.Triggers>
+                        <EventTrigger RoutedEvent="Border.MouseEnter">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.BlurRadius)" To="24" Duration="0:0:0.2"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                        <EventTrigger RoutedEvent="Border.MouseLeave">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetProperty="(Border.Effect).(DropShadowEffect.BlurRadius)" To="16" Duration="0:0:0.2"/>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Border.Triggers>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <TextBlock Text="CPU Usage" FontSize="12" Foreground="#8B9CC8"/>
+                            <lvc:CartesianChart Grid.RowSpan="1" HorizontalAlignment="Right"
+                                                Series="{Binding CpuSeries}" XAxes="{Binding CpuXAxes}" YAxes="{Binding CpuYAxes}"
+                                                Width="70" Height="35" Margin="0" Background="Transparent"/>
+                        </Grid>
+                        <StackPanel Grid.Row="1" Margin="0,6,0,4">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock x:Name="CpuUsageText" Text="23" FontSize="32" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="%" FontSize="16" Foreground="White" VerticalAlignment="Bottom" Margin="1,0,0,4"/>
+                            </StackPanel>
+                            <TextBlock x:Name="CpuTempText" Text="Temp: 58°C" FontSize="10.5" Foreground="#8B9CC8"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="2" x:Name="CpuStatusLabel" Text="Good" FontSize="11" Foreground="#4CAF50" FontWeight="SemiBold"/>
+                    </Grid>
+                </Border>
+
+                <!-- RAM -->
+                <Border Style="{StaticResource CardStyle}" Margin="3,0" Cursor="Hand">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="RAM Usage" FontSize="12" Foreground="#8B9CC8"/>
+                        <StackPanel Grid.Row="1" Margin="0,6,0,4">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="RamUsageText" Text="68" FontSize="32" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="%" FontSize="16" Foreground="White" VerticalAlignment="Bottom" Margin="1,0,0,4"/>
+                            </StackPanel>
+                            <TextBlock x:Name="RamDetailText" Text="10.7 GB / 15.8 GB" FontSize="10.5" Foreground="#8B9CC8"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="2" x:Name="RamStatusLabel" Text="High" FontSize="11" Foreground="#FF9800" FontWeight="SemiBold"/>
+                    </Grid>
+                </Border>
+
+                <!-- Storage -->
+                <Border Style="{StaticResource CardStyle}" Margin="3,0" Cursor="Hand" MouseLeftButtonUp="StorageCard_Click">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Storage (C:)" FontSize="12" Foreground="#8B9CC8"/>
+                        <StackPanel Grid.Row="1" Margin="0,6,0,4">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="StorageUsageText" Text="72" FontSize="32" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="%" FontSize="16" Foreground="White" VerticalAlignment="Bottom" Margin="1,0,0,4"/>
+                            </StackPanel>
+                            <TextBlock x:Name="StorageDetailText" Text="213 GB / 298 GB" FontSize="10.5" Foreground="#8B9CC8"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="2" x:Name="StorageStatusLabel" Text="Warning" FontSize="11" Foreground="#FF9800" FontWeight="SemiBold"/>
+                    </Grid>
+                </Border>
+
+                <!-- Battery -->
+                <Border Style="{StaticResource CardStyle}" Margin="6,0,0,0" Cursor="Hand" MouseLeftButtonUp="BatteryCard_Click">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Battery Health" FontSize="12" Foreground="#8B9CC8"/>
+                        <StackPanel Grid.Row="1" Margin="0,6,0,4">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="BatteryHealthText" Text="62" FontSize="32" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="%" FontSize="16" Foreground="White" VerticalAlignment="Bottom" Margin="1,0,0,4"/>
+                            </StackPanel>
+                            <TextBlock x:Name="BatteryTimeText" Text="2h 48m Est. remaining" FontSize="10.5" Foreground="#8B9CC8"/>
+                        </StackPanel>
+                        <TextBlock Grid.Row="2" x:Name="BatteryStatusLabel" Text="Warning" FontSize="11" Foreground="#FF9800" FontWeight="SemiBold"/>
+                    </Grid>
+                </Border>
+            </UniformGrid>
+
+            <!-- Middle row: Storage Breakdown + CPU Real-time chart -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Storage Breakdown -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,6,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Storage Breakdown (C:)" FontSize="13" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,10"/>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <lvc:PieChart Grid.Column="0" Series="{Binding StorageSeries}" Width="150" Height="150"
+                                          LegendPosition="Hidden" Background="Transparent" Margin="0,0,12,0"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" x:Name="StorageLegendPanel"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- CPU Real-time chart -->
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="6,0,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0" Margin="0,0,0,8">
+                            <TextBlock Text="CPU Usage (Real-time)" FontSize="13" FontWeight="SemiBold" Foreground="White"/>
+                            <TextBlock x:Name="CpuRealtimeLabel" Text="23%" FontSize="13" FontWeight="Bold" Foreground="#4A90E2" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <lvc:CartesianChart Grid.Row="1" Series="{Binding CpuSeries}"
+                                            XAxes="{Binding CpuXAxes}" YAxes="{Binding CpuYAxes}"
+                                            Height="140" Background="Transparent"/>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Insights row -->
+            <UniformGrid Columns="4" Margin="0,0,0,12" x:Name="InsightsGrid"/>
+
+            <!-- Bottom row: Top Apps + Network + Wi-Fi -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="200"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Top Apps by CPU Usage -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,6,0">
+                    <StackPanel>
+                        <TextBlock Text="Top Apps by CPU Usage" FontSize="13" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,10"/>
+                        <ItemsControl x:Name="TopAppsPanel">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,3">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{Binding Name}" FontSize="12" Foreground="White" Margin="0,0,0,2"/>
+                                            <ProgressBar Value="{Binding CpuPercent}" Maximum="100" Height="4"
+                                                         Foreground="#4A90E2" Background="#2C3050"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" FontSize="12" Foreground="#4A90E2" FontWeight="SemiBold"
+                                                   Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <Run Text="{Binding CpuPercent, StringFormat={}{0:F1}}"/>
+                                            <Run Text="%"/>
+                                        </TextBlock>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Network Activity -->
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="3,0">
+                    <StackPanel>
+                        <TextBlock Text="Network Activity (Live)" FontSize="13" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,10"/>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="↓ Download" FontSize="10" Foreground="#4CAF50"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="DownloadText" Text="4.6" FontSize="20" FontWeight="Bold" Foreground="#4CAF50"/>
+                                    <TextBlock Text=" Mbps" FontSize="12" Foreground="#8B9CC8" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="↑ Upload" FontSize="10" Foreground="#4A90E2"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="UploadText" Text="1.3" FontSize="20" FontWeight="Bold" Foreground="#4A90E2"/>
+                                    <TextBlock Text=" Mbps" FontSize="12" Foreground="#8B9CC8" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock x:Name="PingText" Text="Ping: 21 ms" FontSize="11" Foreground="#8B9CC8"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Wi-Fi Signal -->
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}" Margin="6,0,0,0">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="Wi-Fi Signal" FontSize="13" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="WifiSignalText" Text="82%" FontSize="32" FontWeight="Bold" Foreground="#4CAF50" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="WifiQualityText" Text="Excellent" FontSize="12" Foreground="#4CAF50" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="WifiDbmText" Text="-45 dBm" FontSize="11" Foreground="#8B9CC8" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                        <TextBlock x:Name="WifiSsidText" Text="Connected to: Home_Network" FontSize="10" Foreground="#8B9CC8" HorizontalAlignment="Center" Margin="0,4,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

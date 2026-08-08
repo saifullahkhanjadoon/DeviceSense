@@ -1,0 +1,267 @@
+<Window x:Class="DeviceSense.UI.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:DeviceSense.UI.Views"
+        xmlns:controls="clr-namespace:DeviceSense.UI.Controls"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Device Sense" Height="930" Width="1500"
+        MinHeight="760" MinWidth="1180"
+        Background="{StaticResource BackgroundBrush}"
+        WindowStyle="None" AllowsTransparency="False"
+        ResizeMode="CanResizeWithGrip"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        RenderOptions.ClearTypeHint="Enabled">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0"
+                            ResizeBorderThickness="6"
+                            CornerRadius="12"
+                            GlassFrameThickness="0"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Border Background="{StaticResource BackgroundBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1" CornerRadius="12">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="66"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
+
+            <!-- Premium title bar matching the proposal mockups -->
+            <Border Grid.Row="0" Background="#0D121C" CornerRadius="14,14,0,0"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="230"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="18,0">
+                        <Border Width="40" Height="40" CornerRadius="12" Background="#11243E" BorderBrush="#244A89" BorderThickness="1" Margin="0,0,10,0">
+                            <controls:MaterialIcon Kind="psychology" Width="25" Height="25" Fill="#4A90E2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Device Sense" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+                            <TextBlock Text="AI-Powered System Health Advisor" FontSize="10" Foreground="#8B9CC8"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Grid Grid.Column="1" VerticalAlignment="Center" MaxWidth="360" Margin="18,0">
+                        <Border Background="#111A27" BorderBrush="#20324C" BorderThickness="1" CornerRadius="9" Padding="12,0">
+                            <StackPanel Orientation="Horizontal">
+                                <controls:MaterialIcon Kind="search" Width="16" Height="16" Fill="#8B9CC8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBox x:Name="SearchBox" Text="Search anything..."
+                                         Background="Transparent" Foreground="#8B9CC8" BorderThickness="0"
+                                         FontSize="12" Height="38" VerticalContentAlignment="Center"
+                                         GotFocus="SearchBox_GotFocus" LostFocus="SearchBox_LostFocus"
+                                         CaretBrush="White"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,10,0">
+                        <Button Width="38" Height="38" Margin="3,0" Style="{StaticResource GhostButtonStyle}"
+                                Click="RefreshButton_Click" ToolTip="Refresh Data">
+                            <controls:MaterialIcon Kind="refresh" Width="17" Height="17" Fill="#8B9CC8"/>
+                        </Button>
+                        <Button x:Name="UpdateBtn" Content="Update Now" Style="{StaticResource PrimaryButtonStyle}"
+                                Margin="5,0" Height="36" FontSize="12" Padding="16,0" Click="UpdateBtn_Click"/>
+                        <Button Width="38" Height="38" Margin="3,0" Style="{StaticResource GhostButtonStyle}"
+                                Click="ThemeToggle_Click" ToolTip="Toggle Theme">
+                            <controls:MaterialIcon Kind="light_mode" Width="17" Height="17" Fill="#8B9CC8"/>
+                        </Button>
+                        <Button Width="38" Height="38" Margin="3,0" Style="{StaticResource GhostButtonStyle}"
+                                Click="Settings_Click" ToolTip="Settings">
+                            <controls:MaterialIcon Kind="settings" Width="17" Height="17" Fill="#8B9CC8"/>
+                        </Button>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <Button Width="36" Height="30" Click="MinimizeButton_Click" Content="-" ToolTip="Minimize" Style="{StaticResource GhostButtonStyle}" Margin="1,0"/>
+                        <Button Width="36" Height="30" Click="MaximizeButton_Click" Content="□" ToolTip="Maximize" Style="{StaticResource GhostButtonStyle}" Margin="1,0"/>
+                        <Button Width="36" Height="30" Click="CloseButton_Click" Content="X" ToolTip="Close" Style="{StaticResource GhostButtonStyle}" Margin="1,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="230"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="330"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="#0A111A" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Bottom" Padding="14,10">
+                            <Button Style="{StaticResource GhostButtonStyle}" Height="42" Click="ExportReport_Click">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <controls:MaterialIcon Kind="download" Width="17" Height="17" Fill="#8B9CC8" Margin="0,0,8,0"/>
+                                    <TextBlock Text="Export Report" FontSize="12" Foreground="#C9D3F0"/>
+                                </StackPanel>
+                            </Button>
+                        </Border>
+
+                        <Border DockPanel.Dock="Bottom" Margin="10,0,10,12" Padding="10" Background="#101A28" CornerRadius="10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Width="42" Height="42" CornerRadius="21" Background="#34445F" Margin="0,0,10,0">
+                                    <TextBlock Text="SB" FontSize="14" FontWeight="Bold" Foreground="White"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="UserNameText" Text="User" FontSize="12" FontWeight="SemiBold" Foreground="White"/>
+                                    <TextBlock Text="Local Account" FontSize="10" Foreground="#8B9CC8"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <ScrollViewer VerticalScrollBarVisibility="Hidden" Style="{StaticResource DarkScrollViewer}">
+                            <StackPanel Margin="8,12">
+                                <Button x:Name="NavDashboard" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="Dashboard">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="dashboard" Width="18" Height="18" Fill="#8B9CC8" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Dashboard" Margin="12,0,0,0" FontSize="14"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="NavPerformance" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="Performance">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="speed" Width="18" Height="18" Fill="#8B9CC8" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Performance" Margin="12,0,0,0" FontSize="14"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="NavStorage" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="Storage">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="storage" Width="18" Height="18" Fill="#8B9CC8" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Storage" Margin="12,0,0,0" FontSize="14"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="NavBattery" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="Battery">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="battery" Width="18" Height="18" Fill="#8B9CC8" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Battery" Margin="12,0,0,0" FontSize="14"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="NavNetwork" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="Network">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="wifi" Width="18" Height="18" Fill="#8B9CC8" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Network" Margin="12,0,0,0" FontSize="14"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="NavSecurity" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="Security">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="security" Width="18" Height="18" Fill="#8B9CC8" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Security" Margin="12,0,0,0" FontSize="14"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="NavSystemHealth" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="SystemHealth">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="health" Width="18" Height="18" Fill="#8B9CC8" VerticalAlignment="Center"/>
+                                        <TextBlock Text="System Health" Margin="12,0,0,0" FontSize="14"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="NavPeripherals" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="Peripherals">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="mouse" Width="18" Height="18" Fill="#8B9CC8" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Peripherals" Margin="12,0,0,0" FontSize="14"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="NavSoftware" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="Software">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="apps" Width="18" Height="18" Fill="#8B9CC8" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Software" Margin="12,0,0,0" FontSize="14"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="NavInsights" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="Insights">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="insights" Width="18" Height="18" Fill="#8B9CC8" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Insights" Margin="12,0,0,0" FontSize="14"/>
+                                    </StackPanel>
+                                </Button>
+                                <Separator Background="#2C3050" Margin="8,10"/>
+                                <Separator Background="#2C3050" Margin="8,10"/>
+                                <Button x:Name="NavAdmin" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="Admin">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="security" Width="18" Height="18" Fill="#FF9800" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Admin (LAN)" Margin="12,0,0,0" FontSize="14"/>
+                                        <Border Background="#3D3315" CornerRadius="5" Padding="5,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="BETA" FontSize="8" FontWeight="Bold" Foreground="#FF9800"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="NavAIAdvisor" Style="{StaticResource NavItemStyle}" Click="Nav_Click" Tag="AIAdvisor">
+                                    <StackPanel Orientation="Horizontal">
+                                        <controls:MaterialIcon Kind="auto_awesome" Width="18" Height="18" Fill="#B16CFF" VerticalAlignment="Center"/>
+                                        <TextBlock Text="AI Advisor" Margin="12,0,0,0" FontSize="14"/>
+                                        <Border Background="#742DEB" CornerRadius="5" Padding="5,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                            <TextBlock Text="NEW" FontSize="8" FontWeight="Bold" Foreground="White"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+
+                <Grid Grid.Column="1">
+                    <Border x:Name="LoadingOverlay" Background="#CC0F1117" Visibility="Collapsed" Panel.ZIndex="100">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <TextBlock Text="Loading system data..." Foreground="White" FontSize="16" HorizontalAlignment="Center"/>
+                            <ProgressBar IsIndeterminate="True" Width="220" Height="3" Margin="0,12,0,0" Foreground="#4A90E2" Background="#2C3050"/>
+                        </StackPanel>
+                    </Border>
+
+                    <views:DashboardView x:Name="DashboardPage" Visibility="Visible"/>
+                    <views:PerformanceView x:Name="PerformancePage" Visibility="Collapsed"/>
+                    <views:StorageView x:Name="StoragePage" Visibility="Collapsed"/>
+                    <views:BatteryView x:Name="BatteryPage" Visibility="Collapsed"/>
+                    <views:NetworkView x:Name="NetworkPage" Visibility="Collapsed"/>
+                    <views:SecurityView x:Name="SecurityPage" Visibility="Collapsed"/>
+                    <views:SystemHealthView x:Name="SystemHealthPage" Visibility="Collapsed"/>
+                    <views:PeripheralsView x:Name="PeripheralsPage" Visibility="Collapsed"/>
+                    <views:SoftwareView x:Name="SoftwarePage" Visibility="Collapsed"/>
+                    <views:InsightsView x:Name="InsightsPage" Visibility="Collapsed"/>
+                    <views:AdminView x:Name="AdminPage" Visibility="Collapsed"/>
+                    <views:SettingsView x:Name="SettingsPage" Visibility="Collapsed"/>
+                </Grid>
+
+                <Border Grid.Column="2" Background="#0A111A" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1,0,0,0">
+                    <views:ChatView x:Name="ChatPanel"/>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="2" Background="#0A111A" CornerRadius="0,0,14,14" Padding="18,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="OsInfoText" Grid.Column="0" Text="Windows 11 Pro" FontSize="11" Foreground="#5A6580" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="CpuStatusText" Grid.Column="1" Text="CPU" FontSize="11" Foreground="#5A6580" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                    <TextBlock x:Name="RamStatusText" Grid.Column="2" Text="16 GB RAM" FontSize="11" Foreground="#5A6580" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                    <TextBlock x:Name="GpuStatusText" Grid.Column="3" Text="GPU" FontSize="11" Foreground="#5A6580" VerticalAlignment="Center" Margin="0,0,18,0"/>
+                    <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+                        <controls:MaterialIcon Kind="security" Width="14" Height="14" Fill="#4CAF50" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="SecurityStatusText" Text="System Protected" FontSize="11" Foreground="#4CAF50"/>
+                        <TextBlock Text="  v2.0.0" FontSize="11" Foreground="#5A6580"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

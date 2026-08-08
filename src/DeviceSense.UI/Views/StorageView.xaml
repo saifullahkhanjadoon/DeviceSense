@@ -1,0 +1,101 @@
+<UserControl x:Class="DeviceSense.UI.Views.StorageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:DeviceSense.UI.Controls"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Background="{StaticResource BackgroundBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Style="{StaticResource DarkScrollViewer}">
+        <StackPanel Margin="20,16">
+            <TextBlock Text="Storage" FontSize="20" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,4"/>
+            <TextBlock Text="Disk usage, health, and storage breakdown" FontSize="12" Foreground="#8B9CC8" Margin="0,0,0,16"/>
+
+            <!-- Drive cards -->
+            <TextBlock Text="Drives" FontSize="14" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,8"/>
+            <ItemsControl x:Name="DrivesPanel" Margin="0,0,0,16">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Width="44" Height="44" CornerRadius="10" Background="#1A2040" Margin="0,0,12,0">
+                                    <controls:MaterialIcon Kind="storage" Width="24" Height="24" Fill="#4A90E2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel Grid.Column="1">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding Letter}" FontSize="13" FontWeight="SemiBold" Foreground="White"/>
+                                        <TextBlock Text=" — " FontSize="13" Foreground="#8B9CC8"/>
+                                        <TextBlock Text="{Binding Label}" FontSize="13" Foreground="#8B9CC8"/>
+                                        <Border Background="#1A4A1A" CornerRadius="4" Padding="6,2" Margin="8,0,0,0">
+                                            <TextBlock Text="{Binding SmartStatus}" FontSize="10" Foreground="#4CAF50"/>
+                                        </Border>
+                                    </StackPanel>
+                                    <ProgressBar Value="{Binding UsedGB}" Maximum="{Binding TotalGB}" Height="6"
+                                                 Foreground="#4A90E2" Background="#2C3050" Margin="0,6,0,4"/>
+                                    <TextBlock FontSize="11" Foreground="#8B9CC8">
+                                        <Run Text="{Binding UsedGB, StringFormat={}{0:F1} GB used of }"/>
+                                        <Run Text="{Binding TotalGB, StringFormat={}{0:F1} GB}"/>
+                                        <Run Text=" — "/>
+                                        <Run Text="{Binding FreeGB, StringFormat={}{0:F1} GB free}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                    <TextBlock FontSize="11" Foreground="#4CAF50" HorizontalAlignment="Right">
+                                        <Run Text="↓ "/>
+                                        <Run Text="{Binding ReadSpeedMBps, StringFormat={}{0:F0}}"/>
+                                        <Run Text=" MB/s"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="11" Foreground="#4A90E2" HorizontalAlignment="Right">
+                                        <Run Text="↑ "/>
+                                        <Run Text="{Binding WriteSpeedMBps, StringFormat={}{0:F0}}"/>
+                                        <Run Text=" MB/s"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Breakdown chart + legend -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,6,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Category Breakdown" FontSize="13" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,8"/>
+                            <lvc:PieChart Series="{Binding BreakdownSeries}" Width="180" Height="180" LegendPosition="Hidden" Background="Transparent"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0,0,0" x:Name="StorageLegendPanel"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="6,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Junk Files &amp; Cleanup" FontSize="13" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,12"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <controls:MaterialIcon Kind="warning" Width="16" Height="16" Fill="#FF9800" Margin="0,0,6,0"/>
+                            <TextBlock FontSize="13" Foreground="White">
+                                <Run Text="{Binding Storage.JunkFilesGB, StringFormat={}{0:F1} GB}" FontWeight="Bold"/>
+                                <Run Text=" of junk files detected"/>
+                            </TextBlock>
+                        </StackPanel>
+                        <TextBlock Text="Temp files, browser cache, and download leftovers." FontSize="12" Foreground="#8B9CC8" Margin="0,0,0,12" TextWrapping="Wrap"/>
+                        <Button Content="Clean Now" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left" Click="CleanNow_Click"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

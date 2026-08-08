@@ -1,0 +1,98 @@
+<UserControl x:Class="DeviceSense.UI.Views.SoftwareView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:DeviceSense.UI.Controls"
+             Background="{StaticResource BackgroundBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Style="{StaticResource DarkScrollViewer}">
+        <StackPanel Margin="20,16">
+            <TextBlock Text="Software" FontSize="20" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,4"/>
+            <TextBlock Text="Installed program inventory, app sizes, and stale software" FontSize="12" Foreground="#8B9CC8" Margin="0,0,0,16"/>
+
+            <UniformGrid Columns="3" Margin="0,0,0,12">
+                <Border Style="{StaticResource CardStyle}" Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:MaterialIcon Kind="apps" Width="24" Height="24" Fill="#4A90E2" Margin="0,0,10,0"/>
+                        <StackPanel>
+                            <TextBlock Text="Installed Apps" FontSize="12" Foreground="#8B9CC8"/>
+                            <TextBlock x:Name="TotalAppsText" Text="0" FontSize="26" FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Margin="4,0,4,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:MaterialIcon Kind="storage" Width="24" Height="24" Fill="#4CAF50" Margin="0,0,10,0"/>
+                        <StackPanel>
+                            <TextBlock Text="Total App Size" FontSize="12" Foreground="#8B9CC8"/>
+                            <TextBlock x:Name="TotalSizeText" Text="0 GB" FontSize="26" FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource CardStyle}" Margin="8,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <controls:MaterialIcon Kind="warning" Width="24" Height="24" Fill="#FF9800" Margin="0,0,10,0"/>
+                        <StackPanel>
+                            <TextBlock Text="Old Apps" FontSize="12" Foreground="#8B9CC8"/>
+                            <TextBlock x:Name="OutdatedAppsText" Text="0" FontSize="26" FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,6,0">
+                    <StackPanel>
+                        <TextBlock Text="Largest Apps" FontSize="13" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,12"/>
+                        <ItemsControl x:Name="LargestAppsPanel">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#2C3050" BorderThickness="0,0,0,1" Padding="0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="80"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontSize="12" Foreground="White" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Publisher}" FontSize="11" Foreground="#8B9CC8"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding SizeMB, StringFormat={}{0:F0} MB}" FontSize="11" Foreground="#4A90E2" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="6,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Recently Installed" FontSize="13" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,12"/>
+                        <ItemsControl x:Name="RecentAppsPanel">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="#2C3050" BorderThickness="0,0,0,1" Padding="0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="90"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontSize="12" Foreground="White" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Version}" FontSize="11" Foreground="#8B9CC8"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding InstallDate, StringFormat=dd MMM yyyy}" FontSize="11" Foreground="#5A6580" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
